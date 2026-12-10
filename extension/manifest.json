@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Context Bridge",
+  "version": "1.0.0",
+  "description": "Bridge that lets a local MCP server read the currently rendered Chrome tabs and, when write mode is enabled, click/type/scroll.",
+  "minimum_chrome_version": "110",
+  "permissions": ["tabs", "storage", "scripting", "alarms"],
+  "host_permissions": ["http://*/*", "https://*/*", "file:///*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Browser Context Bridge"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

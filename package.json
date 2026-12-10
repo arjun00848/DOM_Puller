@@ -1,0 +1,26 @@
+{
+  "name": "browser-context-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only bridge between a local MCP server and the user's Chrome tabs via a Manifest V3 extension.",
+  "workspaces": [
+    "shared",
+    "server",
+    "extension"
+  ],
+  "scripts": {
+    "build": "npm run build -w @bridge/shared && npm run build -w @bridge/server && npm run build -w @bridge/extension",
+    "build:shared": "npm run build -w @bridge/shared",
+    "typecheck": "npm run typecheck -w @bridge/shared && npm run typecheck -w @bridge/server && npm run typecheck -w @bridge/extension",
+    "test": "npm run build:shared && npm run test -w @bridge/server && npm run test -w @bridge/extension",
+    "dev": "npm run dev -w @bridge/server",
+    "start": "npm run start -w @bridge/server",
+    "clean": "node scripts/clean.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
